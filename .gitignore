@@ -1,0 +1,23 @@
+# Installed and built
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Saved games and logs
+data/
+*.log
+
+# Secrets
+.env
+.env.*
+
+# Computer and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Original recordings (the game uses the copies in apps/web/public/placeholder/audio)
+Voiceover/

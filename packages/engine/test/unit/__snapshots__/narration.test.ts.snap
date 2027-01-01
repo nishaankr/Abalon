@@ -1,0 +1,289 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildNightScript > script for merlin+assassin 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs (2000ms): Minions of Mordred… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+mordred 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-mordred (2000ms): Minions of Mordred, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+mordred+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon-mordred (2000ms): Minions of Mordred, including Oberon, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+morgana 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs (2000ms): Minions of Mordred… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+morgana+mordred 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-mordred (2000ms): Minions of Mordred, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+morgana+mordred+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon-mordred (2000ms): Minions of Mordred, including Oberon, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+morgana+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon (2000ms): Minions of Mordred, including Oberon… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon (2000ms): Minions of Mordred, including Oberon… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs (2000ms): Minions of Mordred… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs (2000ms): Merlin… raise your thumb, so that Percival may know you.",
+  "percival-open (5000ms): Percival… open your eyes. The thumb you see is Merlin. Guard that secret with your life.",
+  "percival-close (2000ms): Percival, close your eyes. Merlin, lower your thumb.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+mordred 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-mordred (2000ms): Minions of Mordred, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs (2000ms): Merlin… raise your thumb, so that Percival may know you.",
+  "percival-open (5000ms): Percival… open your eyes. The thumb you see is Merlin. Guard that secret with your life.",
+  "percival-close (2000ms): Percival, close your eyes. Merlin, lower your thumb.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+mordred+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon-mordred (2000ms): Minions of Mordred, including Oberon, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs (2000ms): Merlin… raise your thumb, so that Percival may know you.",
+  "percival-open (5000ms): Percival… open your eyes. The thumb you see is Merlin. Guard that secret with your life.",
+  "percival-close (2000ms): Percival, close your eyes. Merlin, lower your thumb.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+morgana 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs (2000ms): Minions of Mordred… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs-morgana (2000ms): Merlin and Morgana… raise your thumbs, so that Percival may know you.",
+  "percival-open-morgana (5000ms): Percival… open your eyes. One of these is Merlin. The other is Morgana, wearing his face. Choose wisely whom you trust.",
+  "percival-close-morgana (2000ms): Percival, close your eyes. Merlin and Morgana, lower your thumbs.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+morgana+mordred 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-mordred (2000ms): Minions of Mordred, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs-morgana (2000ms): Merlin and Morgana… raise your thumbs, so that Percival may know you.",
+  "percival-open-morgana (5000ms): Percival… open your eyes. One of these is Merlin. The other is Morgana, wearing his face. Choose wisely whom you trust.",
+  "percival-close-morgana (2000ms): Percival, close your eyes. Merlin and Morgana, lower your thumbs.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+morgana+mordred+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon-mordred (2000ms): Minions of Mordred, including Oberon, but not Mordred himself… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs-morgana (2000ms): Merlin and Morgana… raise your thumbs, so that Percival may know you.",
+  "percival-open-morgana (5000ms): Percival… open your eyes. One of these is Merlin. The other is Morgana, wearing his face. Choose wisely whom you trust.",
+  "percival-close-morgana (2000ms): Percival, close your eyes. Merlin and Morgana, lower your thumbs.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+morgana+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon (2000ms): Minions of Mordred, including Oberon… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs-morgana (2000ms): Merlin and Morgana… raise your thumbs, so that Percival may know you.",
+  "percival-open-morgana (5000ms): Percival… open your eyes. One of these is Merlin. The other is Morgana, wearing his face. Choose wisely whom you trust.",
+  "percival-close-morgana (2000ms): Percival, close your eyes. Merlin and Morgana, lower your thumbs.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for merlin+assassin+percival+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "evil-thumbs-oberon (2000ms): Minions of Mordred, including Oberon… raise your thumb, so that Merlin may know you.",
+  "merlin-open (5000ms): Merlin… open your eyes. Behold the agents of evil, and remember their faces.",
+  "merlin-close (2000ms): Merlin, close your eyes. Minions of Mordred, lower your thumbs, and close your hand back into a fist.",
+  "percival-thumbs (2000ms): Merlin… raise your thumb, so that Percival may know you.",
+  "percival-open (5000ms): Percival… open your eyes. The thumb you see is Merlin. Guard that secret with your life.",
+  "percival-close (2000ms): Percival, close your eyes. Merlin, lower your thumb.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for mordred 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for mordred+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for morgana 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for morgana+mordred 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for morgana+mordred+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for morgana+oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for none 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open (5000ms): Minions of Mordred… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;
+
+exports[`buildNightScript > script for oberon 1`] = `
+[
+  "close-eyes (2000ms): Everyone… close your eyes. Make a fist, and hold your hand out before you.",
+  "evil-open-oberon (5000ms): Minions of Mordred, all except Oberon… open your eyes. Look around the table, and know your fellow agents of evil.",
+  "evil-close (2000ms): Minions of Mordred… close your eyes. Keep your secrets close.",
+  "all-open (0ms): Everyone, lower your hands… and open your eyes.",
+]
+`;

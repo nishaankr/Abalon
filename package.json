@@ -1,0 +1,34 @@
+{
+  "name": "avalon-helper",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @avalon/server --filter @avalon/web dev",
+    "build": "pnpm --filter @avalon/web build && node scripts/build-host.mjs",
+    "host": "pnpm build && node dist/avalon-host/server.mjs --open",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test:coverage": "pnpm --filter @avalon/engine test:coverage",
+    "test:e2e": "echo 'E2E (Playwright) arrives with the frontend phase' && exit 0",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test",
+    "voice-script": "UPDATE_VOICE_SCRIPT=1 pnpm --filter @avalon/web exec vitest run test/voice.test.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.19.0",
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "eslint": "9.19.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.4.2",
+    "typescript": "5.7.3",
+    "typescript-eslint": "8.22.0",
+    "vitest": "3.0.5"
+  }
+}

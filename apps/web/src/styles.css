@@ -1,0 +1,301 @@
+@import 'tailwindcss';
+@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/vt323/400.css';
+
+/* ───────────── Retro palette & fonts (all bundled; works offline) ───────────── */
+@theme {
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --font-term: 'VT323', ui-monospace, monospace;
+
+  --color-night: #12111c;
+  --color-ink: #1a1928;
+  --color-ink-2: #232235;
+  --color-line: #3b3957;
+  --color-parch: #e6dfcf;
+  --color-dim: #a5a1bd;
+  --color-gold: #dcb96a;
+  --color-gold-deep: #a07f3a;
+  --color-good: #6fa8d6;
+  --color-good-deep: #3f6f99;
+  --color-evil: #d8737a;
+  --color-evil-deep: #964850;
+  --color-ok: #74bd8f;
+  --color-warn: #d9a05f;
+
+  --animate-blink: blink 2.4s ease-in-out infinite;
+  --animate-float: float 4s steps(6) infinite;
+  --animate-shake: shake 0.4s steps(4) 1;
+
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-3px);
+    }
+    75% {
+      transform: translateX(3px);
+    }
+  }
+}
+
+/* ───────────── Base ───────────── */
+/* Everything is sized in rem, so this one line scales the whole game: 16px on phones,
+   about 19px on a laptop, 26px on a TV. */
+html {
+  font-size: clamp(16px, 13.5px + 0.4vw, 26px);
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  @apply bg-night text-parch font-term;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+img,
+svg.pixel,
+canvas.pixel {
+  image-rendering: pixelated;
+}
+::selection {
+  @apply bg-gold text-night;
+}
+:focus-visible {
+  outline: 3px dashed var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ───────────── Pixel primitives ───────────── */
+@utility font-title {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+/* Quiet box: thin border, small hard shadow. */
+@utility px-box {
+  position: relative;
+  border: 2px solid var(--color-line);
+  background: var(--color-ink);
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.35);
+}
+
+/* ───────────── A few still stars ───────────── */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff6 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 35%, #fff4 50%, transparent 51%),
+    radial-gradient(2px 2px at 80% 75%, #fff5 50%, transparent 51%);
+  background-size: 420px 420px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ───────────── Character cards (collectible splash style) ───────────── */
+.cc {
+  --cc-gold: #ffcd4a;
+  --cc-gold-2: #c98a1b;
+  --cc-gold-3: #7a4a08;
+  position: relative;
+  width: min(78vw, 19rem);
+  aspect-ratio: 5 / 7.4;
+  user-select: none;
+}
+.cc-frame {
+  position: absolute;
+  inset: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(135deg, var(--cc-gold) 0%, var(--cc-gold-2) 30%, #fff1b8 50%, var(--cc-gold-2) 70%, var(--cc-gold-3) 100%);
+  box-shadow:
+    0 0 0 3px #1a1206,
+    0 0 0 5px var(--cc-gold-2),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+.cc-art {
+  position: relative;
+  flex: 0 0 64%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--cc-deep, #0f0d1e);
+  box-shadow: inset 0 0 0 3px #1a1206, inset 0 0 0 5px color-mix(in srgb, var(--cc-accent) 60%, #000);
+}
+.cc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.cc-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(to bottom, transparent 70%, color-mix(in srgb, var(--cc-deep) 85%, transparent) 100%);
+  pointer-events: none;
+}
+.cc-embers span {
+  position: absolute;
+  bottom: -4px;
+  background: var(--cc-accent);
+  box-shadow: 0 0 6px var(--cc-accent);
+  animation: cc-ember linear infinite;
+  opacity: 0;
+}
+@keyframes cc-ember {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-260px) translateX(14px); opacity: 0; }
+}
+.cc-shine {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.0) 42%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0) 58%, transparent 62%);
+  transform: translateX(-70%);
+  animation: cc-shine 4.5s ease-in-out 0.6s 1;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@keyframes cc-shine {
+  0% { transform: translateX(-70%); }
+  35%, 100% { transform: translateX(70%); }
+}
+.cc-side {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 6px;
+  color: #0f0d1e;
+  background: var(--color-good);
+  box-shadow: 0 0 0 2px #0f0d1e;
+}
+.cc-evil .cc-side { background: var(--color-evil); }
+.cc-plate {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 10px 10px 12px;
+  text-align: center;
+  background: linear-gradient(to bottom, #241a0c, #120d06);
+  box-shadow: inset 0 0 0 2px var(--cc-gold-3), inset 0 0 0 3px #000;
+}
+.cc-name {
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--cc-gold);
+  text-shadow: 2px 2px 0 #000, 0 0 12px color-mix(in srgb, var(--cc-accent) 70%, transparent);
+  text-wrap: balance;
+}
+.cc-epithet {
+  margin-top: 4px;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--cc-accent) 75%, #fff);
+  font-style: italic;
+}
+.cc-rule {
+  height: 2px;
+  margin: 8px auto;
+  width: 70%;
+  background: linear-gradient(to right, transparent, var(--cc-gold-2), transparent);
+}
+.cc-text {
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: #e9dcc0;
+}
+.cc-gem {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateX(-50%) rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #fff, var(--cc-accent, #ffcd4a) 45%, #000 120%);
+  box-shadow: 0 0 0 3px var(--cc-gold-2), 0 0 0 5px #1a1206, 0 0 14px var(--cc-accent, #ffcd4a);
+}
+.cc-back { --cc-accent: #ffcd4a; }
+.cc-backface {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(255, 205, 74, 0.08) 10px 12px),
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(255, 205, 74, 0.08) 10px 12px),
+    radial-gradient(circle at 50% 45%, #3a2a70, #120f2a 70%);
+  box-shadow: inset 0 0 0 3px #1a1206, inset 0 0 0 6px var(--cc-gold-2), inset 0 0 0 9px #1a1206;
+}
+.cc-back-sigil { font-size: 4.5rem; color: var(--cc-gold); text-shadow: 4px 4px 0 #000, 0 0 24px rgba(255, 205, 74, 0.6); }
+.cc-back-title { font-family: var(--font-pixel); font-size: 0.875rem; text-transform: uppercase; color: var(--cc-gold); text-shadow: 2px 2px 0 #000; }
+
+.cc-flip { perspective: 1200px; width: min(78vw, 19rem); aspect-ratio: 5 / 7.4; }
+.cc-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.cc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cc-face-front { transform: rotateY(180deg); }
+.cc-flip:not(:disabled) .cc-back { animation: cc-bob 2.4s ease-in-out infinite; }
+@keyframes cc-bob { 50% { transform: translateY(-6px); } }
+.cc-revealed .cc-frame { animation: cc-burst 0.9s ease-out 0.35s both; }
+@keyframes cc-burst {
+  0% { filter: brightness(2.2); }
+  100% { filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-shine, .cc-embers span, .cc-flip .cc-back, .cc-revealed .cc-frame { animation: none; }
+}

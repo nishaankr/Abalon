@@ -1,0 +1,11 @@
+Music in this folder. All five tracks are CC0 (public domain dedication): free to use, change
+and share, no credit required. Trimmed, levelled and looped for this game.
+
+lobby.m4a     "Forget Me Not"            Kistol         https://opengameart.org/content/forget-me-not
+calm.m4a      "Medieval: The Old Tower Inn" RandomMind  https://opengameart.org/content/medieval-the-old-tower-inn
+tense.m4a     "Medieval: Exploration"    RandomMind     https://opengameart.org/content/medieval-exploration
+night.m4a     "Loopable Dungeon Ambience" JaggedStone   https://opengameart.org/content/loopable-dungeon-ambience
+sinister.m4a  "Dark Cavern Ambient"      Paul Wortmann  https://opengameart.org/content/dark-cavern-ambient
+
+The sinister melody, prologue, victory and defeat music are original and composed live by
+the game itself (apps/web/src/lib/music.ts).

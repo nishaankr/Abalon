@@ -1,0 +1,23 @@
+{
+  "name": "@avalon/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts --dev",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@avalon/engine": "workspace:*",
+    "@avalon/protocol": "workspace:*",
+    "qrcode": "1.5.4",
+    "socket.io": "4.8.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.5",
+    "socket.io-client": "4.8.1",
+    "tsx": "4.19.2"
+  }
+}
