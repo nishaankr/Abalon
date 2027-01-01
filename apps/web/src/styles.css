@@ -299,3 +299,54 @@ canvas.pixel {
 @media (prefers-reduced-motion: reduce) {
   .cc-shine, .cc-embers span, .cc-flip .cc-back, .cc-revealed .cc-frame { animation: none; }
 }
+
+/* ───────────── Prologue pictures ───────────── */
+/* Widescreen with black bars. Upright phones see the middle of the same picture, larger. */
+.cinema-room {
+  --film: 320 / 136;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  flex: 0 1 calc(100vw / (var(--film)));
+  container-type: size;
+}
+.cinema {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--film)));
+  aspect-ratio: var(--film);
+  overflow: hidden;
+}
+.cinema canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cinema::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+}
+.cinema-title {
+  position: absolute;
+  left: 4%;
+  bottom: 7%;
+  color: var(--color-gold);
+  font-size: clamp(0.8rem, 2.2vw, 1.6rem);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000;
+  animation: cinema-title 4s steps(24) both;
+}
+@keyframes cinema-title {
+  0%, 12% { opacity: 0; }
+  22%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .cinema-room {
+    --film: 200 / 136;
+  }
+}

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { useSound } from '../lib/sfx';
+import { clipUrl, voiceAudio } from '../lib/voiceAudio';
 import { envelopeOf } from './speech';
 
 /**
@@ -27,7 +28,7 @@ const envCache = new Map<string, Promise<number[] | undefined>>();
 function clipEnvelope(id: string): Promise<number[] | undefined> {
   let p = envCache.get(id);
   if (!p) {
-    p = fetch(`${import.meta.env.BASE_URL}placeholder/audio/${id}.mp3`)
+    p = fetch(clipUrl(id))
       .then((r) => r.arrayBuffer())
       .then((b) => new OfflineAudioContext(1, 1, 24000).decodeAudioData(b))
       .then((b) => envelopeOf(b.getChannelData(0), b.sampleRate))
@@ -52,7 +53,7 @@ const clipCache = new Map<string, Promise<boolean>>();
 export function hasClip(id: string): Promise<boolean> {
   let p = clipCache.get(id);
   if (!p) {
-    p = fetch(`${import.meta.env.BASE_URL}placeholder/audio/${id}.mp3`, { method: 'HEAD' })
+    p = fetch(clipUrl(id), { method: 'HEAD' })
       .then((r) => r.ok && (r.headers.get('content-type') ?? '').includes('audio'))
       .catch(() => false);
     clipCache.set(id, p);
@@ -60,18 +61,28 @@ export function hasClip(id: string): Promise<boolean> {
   return p;
 }
 
-function playClipLine(id: string, signal: AbortSignal, onAudio: (a: HTMLAudioElement) => void): Promise<boolean> {
+function playClipLine(
+  id: string,
+  signal: AbortSignal,
+  onAudio: (a: HTMLAudioElement) => void,
+): Promise<boolean> {
   return new Promise((resolve) => {
-    const audio = new Audio(`${import.meta.env.BASE_URL}placeholder/audio/${id}.mp3`);
+    if (signal.aborted) return resolve(true);
+    const audio = voiceAudio();
+    // The element is shared, so stop listening as soon as this line is over.
+    const listening = new AbortController();
     const finish = (ok: boolean) => {
+      if (listening.signal.aborted) return;
+      listening.abort();
       audio.pause();
       resolve(ok);
     };
-    if (signal.aborted) return resolve(true);
+    audio.src = clipUrl(id);
     onAudio(audio);
-    audio.addEventListener('ended', () => finish(true), { once: true });
-    audio.addEventListener('error', () => finish(false), { once: true });
-    signal.addEventListener('abort', () => finish(true), { once: true });
+    const opts = { signal: listening.signal };
+    audio.addEventListener('ended', () => finish(true), opts);
+    audio.addEventListener('error', () => finish(false), opts);
+    signal.addEventListener('abort', () => finish(true), opts);
     audio.play().catch(() => finish(false));
   });
 }

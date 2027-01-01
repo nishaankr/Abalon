@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Link, useNavigate } from 'react-router';
 import { usePassPlay } from '../modes/passplay/store';
 import { ONE_PHONE_ONLY } from '../lib/build';
+import { HearPrologue } from '../narrator/Prologue';
 import { Button } from '../ui/Button';
 import { Page } from '../ui/Chrome';
 import { steps } from '../ui/motion';
@@ -47,6 +48,9 @@ export function Home() {
           {hasGame ? '↻ Resume one-phone game' : '▶ One phone only'}
         </Button>
         <p className="text-dim text-center text-lg">No laptop. One phone does everything.</p>
+        <div className="mt-3">
+          <HearPrologue />
+        </div>
       </div>
       <details className="px-box mt-2 p-3">
         <summary className="font-title text-gold cursor-pointer text-[0.75rem] uppercase">

@@ -1,4 +1,4 @@
-import type { PublicView, Role } from '@avalon/engine';
+import type { PublicView } from '@avalon/engine';
 import type { HostState } from '@avalon/protocol';
 import { AnimatePresence, motion } from 'motion/react';
 import QRCode from 'qrcode';
@@ -12,12 +12,12 @@ import { ROLE_INFO } from '../../lib/text';
 import { nameOf } from '../../game/util';
 import { useWakeLock } from '../../lib/hooks';
 import { gameIntensity, musicFor } from '../../lib/music';
-import { load, save } from '../../lib/storage';
 import { score, setAnnouncerActive, sfx } from '../../lib/sfx';
 import { PHASE_TITLE } from '../../lib/text';
 import { announce, announceAndWait, stopAnnouncer, useAnnouncer } from '../../narrator/announcer';
 import { endingLines } from '../../narrator/hype';
-import { prologueFor, type MomentId } from '../../narrator/lines';
+import type { MomentId } from '../../narrator/lines';
+import { HearPrologue, Prologue, StoryToggle, useStory } from '../../narrator/Prologue';
 import { Narrator } from '../../narrator/Narrator';
 import { VesperBox } from '../../narrator/VesperBox';
 import { Avatar } from '../../ui/Avatar';
@@ -26,7 +26,7 @@ import { Page } from '../../ui/Chrome';
 import { Confirm } from '../../ui/Confirm';
 import { steps } from '../../ui/motion';
 import { Icon } from '../../ui/Icon';
-import { Badge, Blink, Panel, Title, Toggle } from '../../ui/Panel';
+import { Badge, Blink, Panel, Title } from '../../ui/Panel';
 import { Sprite } from '../../ui/RoleArt';
 import { toast } from '../../ui/Toasts';
 import { ConnectionBanner } from '../client/Banners';
@@ -44,6 +44,7 @@ async function run<E extends Parameters<typeof call>[0]>(
 /** Laptop = game master: board, animations, narration, sounds, public inputs. */
 export function Table() {
   const { tableSession, host } = useNet();
+  const [encore, setEncore] = useState(false);
   useEffect(() => {
     connect('table');
     setAnnouncerActive(true);
@@ -65,9 +66,9 @@ export function Table() {
           <Blink>Opening the great hall…</Blink>
         </Panel>
       ) : host.game ? (
-        <TableGame state={host} />
+        <TableGame state={host} onEncore={() => setEncore(true)} />
       ) : (
-        <TableLobby state={host} />
+        <TableLobby state={host} encore={encore} onEncoreDone={() => setEncore(false)} />
       )}
     </Page>
   );
@@ -184,13 +185,25 @@ function PairPanel({ state }: { state: HostState }) {
   );
 }
 
-function TableLobby({ state }: { state: HostState }) {
+function TableLobby({
+  state,
+  encore,
+  onEncoreDone,
+}: {
+  state: HostState;
+  /** "Play again": go straight to the prologue, then deal. */
+  encore: boolean;
+  onEncoreDone: () => void;
+}) {
   const { lobby } = state;
   const [name, setName] = useState('');
   const [closing, setClosing] = useState(false);
-  const [wantPrologue, setWantPrologue] = useState(() => load('avalon.prologue', true));
-  const [prologue, setPrologue] = useState(false);
-  useEffect(() => score('lobby'), []);
+  const story = useStory((s) => s.on);
+  const [prologue, setPrologue] = useState(encore);
+  useEffect(() => {
+    if (!encore) score('lobby');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const start = () =>
     void run('lobby:updateConfig', { narrationMode: 'classic' }).then(
       (ok) => ok && run('lobby:start', {}),
@@ -280,15 +293,6 @@ function TableLobby({ state }: { state: HostState }) {
               validation={lobby.validation}
               onChange={(patch) => void run('lobby:updateConfig', patch)}
             />
-            <Toggle
-              checked={wantPrologue}
-              onChange={() => {
-                save('avalon.prologue', !wantPrologue);
-                setWantPrologue(!wantPrologue);
-              }}
-              label="Play the opening story"
-              hint="A one-minute tale before the roles are dealt"
-            />
           </div>
         </details>
         {count >= 5 && <Issues validation={lobby.validation} />}
@@ -302,13 +306,17 @@ function TableLobby({ state }: { state: HostState }) {
             sound="spell"
             className="w-full"
             disabled={!!blocker}
-            onClick={() => (wantPrologue ? setPrologue(true) : start())}
+            onClick={() => (story ? setPrologue(true) : start())}
           >
             ▶ Begin the game
           </Button>
           <p className="text-dim mt-2 text-center text-xl">
             {blocker ?? 'The laptop narrates. Everyone listen in.'}
           </p>
+          <div className="border-line mt-3 flex flex-col gap-2 border-t pt-3">
+            <StoryToggle />
+            <HearPrologue after="lobby" />
+          </div>
         </Panel>
         <button
           type="button"
@@ -320,9 +328,10 @@ function TableLobby({ state }: { state: HostState }) {
       </div>
       {prologue && (
         <Prologue
-          order={prologueFor(lobby.config.roles)}
+          roles={lobby.config.roles}
           onDone={() => {
             setPrologue(false);
+            onEncoreDone();
             start();
           }}
         />
@@ -439,7 +448,7 @@ function useDirector(state: HostState) {
   }, [view, handoff]);
 }
 
-function TableGame({ state }: { state: HostState }) {
+function TableGame({ state, onEncore }: { state: HostState; onEncore: () => void }) {
   const game = state.game!;
   const view = game.view;
   const handoff = state.table.handoff ?? null;
@@ -471,7 +480,7 @@ function TableGame({ state }: { state: HostState }) {
               exit={{ opacity: 0, scale: 1.04 }}
               transition={{ duration: 0.3, ease: steps(4) }}
             >
-              <Stage state={state} />
+              <Stage state={state} onEncore={onEncore} />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -570,7 +579,8 @@ function Handoff({
   );
 }
 
-function Stage({ state }: { state: HostState }) {
+function Stage({ state, onEncore }: { state: HostState; onEncore: () => void }) {
+  const story = useStory((s) => s.on);
   const game = state.game!;
   const view = game.view;
   const handoff = state.table.handoff ?? null;
@@ -650,16 +660,21 @@ function Stage({ state }: { state: HostState }) {
           <Finale
             view={view}
             actions={
-              <Button
-                size="lg"
-                sound="spell"
-                className="mt-4 w-full"
-                onClick={() =>
-                  void run('host:endGame', {}).then((ok) => ok && run('lobby:start', {}))
-                }
-              >
-                ↻ Play again (same knights)
-              </Button>
+              <div className="mt-4 flex flex-col gap-3">
+                <Button
+                  size="lg"
+                  sound="spell"
+                  onClick={() => {
+                    if (story) onEncore();
+                    void run('host:endGame', {}).then(
+                      (ok) => ok && !story && run('lobby:start', {}),
+                    );
+                  }}
+                >
+                  ↻ Play again (same knights)
+                </Button>
+                <StoryToggle />
+              </div>
             }
           />
         </>
@@ -729,113 +744,5 @@ function Finale({ view, actions }: { view: PublicView; actions: ReactNode }) {
       <GameOverView view={view} showRoles={roles} />
       {actions}
     </>
-  );
-}
-
-const SCENES: Record<
-  string,
-  { title: string; sprites: Role[]; tone: string; icons?: ('trophy' | 'skull')[] }
-> = {
-  'prologue-1': { title: 'Long ago…', sprites: ['loyal', 'percival', 'loyal'], tone: 'text-gold' },
-  'prologue-2': { title: 'The whispers', sprites: ['mordred'], tone: 'text-evil' },
-  'prologue-3': {
-    title: 'Masks',
-    sprites: ['loyal', 'minion', 'loyal', 'minion'],
-    tone: 'text-dim',
-  },
-  'prologue-merlin': { title: 'The last wizard', sprites: ['merlin'], tone: 'text-good' },
-  'prologue-4': {
-    title: 'Five quests',
-    sprites: [],
-    tone: 'text-gold',
-    icons: ['trophy', 'skull', 'trophy', 'skull', 'trophy'],
-  },
-  'prologue-5': { title: 'Trust no one', sprites: ['assassin'], tone: 'text-evil' },
-};
-
-/** One-minute dark tale of Camelot before the roles are dealt (skippable). */
-function Prologue({ order, onDone }: { order: MomentId[]; onDone: () => void }) {
-  const [idx, setIdx] = useState(0);
-  const caption = useAnnouncer((s) => s.caption);
-  const finished = useRef(false);
-  const finish = () => {
-    if (finished.current) return;
-    finished.current = true;
-    stopAnnouncer();
-    onDone();
-  };
-  useEffect(() => {
-    let live = true;
-    score('prologue');
-    void (async () => {
-      for (const [i, m] of order.entries()) {
-        if (!live) return;
-        setIdx(i);
-        await announceAndWait(m, { replace: i === 0, delayMs: i === 0 ? 1500 : 900 });
-      }
-      if (!live) return;
-      await wait(1200);
-      if (live) finish();
-    })();
-    return () => {
-      live = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  const scene = SCENES[order[idx] ?? ''] ?? SCENES['prologue-1']!;
-  return (
-    <div className="bg-night fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 p-6 text-center">
-      <div className="stars pointer-events-none absolute inset-0 opacity-60" />
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={idx}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.8, ease: steps(6) }}
-          className="relative flex flex-col items-center gap-6"
-        >
-          <p className={`font-title text-2xl uppercase drop-shadow-[2px_2px_0_#000] ${scene.tone}`}>
-            {scene.title}
-          </p>
-          <div className="flex items-end gap-6">
-            {scene.sprites.map((r, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.6 + i * 0.5, duration: 0.6, ease: steps(4) }}
-                className="animate-float"
-              >
-                <Sprite role={r} size={scene.sprites.length === 1 ? 160 : 96} />
-              </motion.div>
-            ))}
-            {scene.icons?.map((n, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + i * 0.6, duration: 0.4, ease: steps(3) }}
-              >
-                <Icon name={n} size={72} />
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </AnimatePresence>
-      <div className="relative min-h-52 w-[min(92vw,960px)]">
-        {caption && order.includes(caption.id as MomentId) && (
-          <VesperBox key={caption.id} id={caption.id} text={caption.text} />
-        )}
-      </div>
-      <div className="relative flex items-center gap-4">
-        <span className="text-dim text-xl">
-          {idx + 1} / {order.length}
-        </span>
-        <Button variant="ghost" size="sm" sound="back" onClick={finish}>
-          Skip ▶▶
-        </Button>
-      </div>
-    </div>
   );
 }

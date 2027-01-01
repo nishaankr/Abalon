@@ -10,7 +10,7 @@ import {
   type PlayerId,
 } from '@avalon/engine';
 import { AnimatePresence, motion } from 'motion/react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Board } from '../../game/Board';
 import {
@@ -29,9 +29,10 @@ import { RoleSetup, SeatList } from '../../game/Setup';
 import { nameOf } from '../../game/util';
 import { useHistoryGuard, useWakeLock } from '../../lib/hooks';
 import { newId } from '../../lib/rng';
-import { sfx } from '../../lib/sfx';
+import { score, sfx } from '../../lib/sfx';
 import { PHASE_TITLE } from '../../lib/text';
 import { Narrator } from '../../narrator/Narrator';
+import { HearPrologue, Prologue, StoryToggle, useStory } from '../../narrator/Prologue';
 import { Button } from '../../ui/Button';
 import { Page } from '../../ui/Chrome';
 import { Confirm } from '../../ui/Confirm';
@@ -111,10 +112,50 @@ function SetupScreen() {
           hint="Slower. Off: everyone shows thumbs and you tap only the no votes."
         />
       </Panel>
-      <Button size="lg" sound="start" disabled={!validation.ok} onClick={() => start()}>
+      <Panel title="The prologue">
+        <StoryToggle />
+        <div className="mt-3">
+          <HearPrologue />
+        </div>
+      </Panel>
+      <StartButton size="lg" disabled={!validation.ok} roles={options.roles} onStart={start}>
         ▶ Start game
-      </Button>
+      </StartButton>
     </Page>
+  );
+}
+
+/** Starts a game, telling the prologue first when it is switched on. */
+function StartButton({
+  roles,
+  onStart,
+  children,
+  ...rest
+}: {
+  roles: readonly string[];
+  onStart: () => void;
+  children: ReactNode;
+  size?: 'lg';
+  disabled?: boolean;
+}) {
+  const story = useStory((s) => s.on);
+  const [telling, setTelling] = useState(false);
+  return (
+    <>
+      <Button {...rest} sound="start" onClick={() => (story ? setTelling(true) : onStart())}>
+        {children}
+      </Button>
+      {telling && (
+        <Prologue
+          roles={roles}
+          onDone={() => {
+            setTelling(false);
+            score('off');
+            onStart();
+          }}
+        />
+      )}
+    </>
   );
 }
 
@@ -414,10 +455,11 @@ function PublicScreen({ game }: { game: GameState }) {
               <Button variant="ghost" onClick={quit}>
                 New setup
               </Button>
-              <Button sound="start" onClick={() => start()}>
+              <StartButton roles={game.config.roles} onStart={start}>
                 Play again
-              </Button>
+              </StartButton>
             </div>
+            <StoryToggle />
           </>
         );
       default:

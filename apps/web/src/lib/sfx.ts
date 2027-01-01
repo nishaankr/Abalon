@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { clipUrl, voiceAudio } from './voiceAudio';
 import { playSound } from './medieval';
 import { setMusic, type Mood } from './music';
 import { load, save } from './storage';
@@ -97,8 +98,8 @@ export function setAnnouncerActive(v: boolean): void {
 export function playClip(name: string): void {
   if (useSound.getState().muted || !useSound.getState().voice || announcerActive) return;
   try {
-    const a = new Audio(`${import.meta.env.BASE_URL}placeholder/audio/${name}.mp3`);
-    a.addEventListener('error', () => undefined);
+    const a = voiceAudio();
+    a.src = clipUrl(name);
     void a.play().catch(() => undefined);
   } catch {
     /* ignore */
