@@ -1,0 +1,15 @@
+# The full game (laptop + phone) on Render.
+services:
+  - type: web
+    name: abalon
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm build
+    startCommand: node dist/avalon-host/server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MAX_ROOMS
+        value: "500"

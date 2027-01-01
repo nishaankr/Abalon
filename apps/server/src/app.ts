@@ -30,6 +30,8 @@ export interface ServerOptions {
   /** Overrides LAN detection for join URLs, e.g. http://192.168.1.20:5170 */
   publicBaseUrl?: string;
   deps?: RoomDeps;
+  /** Most tables open at once (default MAX_ROOMS). */
+  maxRooms?: number;
 }
 
 export interface AvalonServer {
@@ -47,7 +49,11 @@ function json(res: ServerResponse, status: number, body: unknown): void {
 }
 
 export function createAvalonServer(opts: ServerOptions): AvalonServer {
-  const rooms = new RoomManager(new SnapshotStore(opts.dataDir), opts.deps ?? cryptoDeps);
+  const rooms = new RoomManager(
+    new SnapshotStore(opts.dataDir),
+    opts.deps ?? cryptoDeps,
+    opts.maxRooms,
+  );
   let boundPort = opts.port;
 
   const joinBaseUrl = () => opts.publicBaseUrl ?? baseUrls(opts.publicPort ?? boundPort)[0]!;

@@ -2,7 +2,8 @@
  * CLI entry: `pnpm host` (bundled) or `pnpm dev` (tsx). Prints the LAN URL and QR code.
  *   --dev          dev helpers + join URLs point at the Vite dev server (5173)
  *   --open         open the host board in the default browser
- *   PORT, HOST, DATA_DIR, PUBLIC_DIR, PUBLIC_URL env vars override defaults.
+ *   PORT, HOST, DATA_DIR, PUBLIC_DIR, PUBLIC_URL, MAX_ROOMS env vars override defaults.
+ *   On Render, RENDER_EXTERNAL_URL (set by Render) is the address used in the pairing QR.
  */
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -35,6 +36,7 @@ function openBrowser(url: string): void {
   }
 }
 
+const publicUrl = process.env.PUBLIC_URL ?? process.env.RENDER_EXTERNAL_URL;
 const port = Number(process.env.PORT ?? 5170);
 const server = createAvalonServer({
   port,
@@ -43,13 +45,18 @@ const server = createAvalonServer({
   publicDir: dev ? null : findPublicDir(),
   dev,
   publicPort: dev ? 5173 : undefined,
-  publicBaseUrl: process.env.PUBLIC_URL,
+  publicBaseUrl: publicUrl,
+  maxRooms: Number(process.env.MAX_ROOMS) || undefined,
 });
 
 server
   .listen()
   .then(async (bound) => {
     const base = server.joinBaseUrl();
+    if (publicUrl) {
+      console.log(`Abalon v${VERSION} is running at ${base}`);
+      return;
+    }
     const local = `http://localhost:${dev ? 5173 : bound}`;
     console.log(`\n  Abalon v${VERSION}${dev ? ' (dev)' : ''}`);
     console.log(`  Host board (this computer): ${local}`);

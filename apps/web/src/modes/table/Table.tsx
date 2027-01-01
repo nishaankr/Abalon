@@ -173,7 +173,11 @@ function PairPanel({ state }: { state: HostState }) {
               style={{ imageRendering: 'pixelated' }}
             />
           )}
-          <p className="text-dim text-lg">Same wifi or hotspot. No internet needed.</p>
+          <p className="text-dim text-lg">
+            {table.pairUrl.startsWith('https:')
+              ? 'Any wifi or mobile data works.'
+              : 'Same wifi or hotspot. No internet needed.'}
+          </p>
         </>
       )}
     </Panel>

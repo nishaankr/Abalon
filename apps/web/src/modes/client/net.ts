@@ -143,7 +143,7 @@ export function call<E extends keyof PayloadSchemas>(
       () =>
         resolve({
           ok: false,
-          error: { code: 'INTERNAL', message: 'The host did not answer. Check your wifi.' },
+          error: { code: 'INTERNAL', message: 'The host did not answer. Check your connection.' },
         }),
       8000,
     );

@@ -15,4 +15,10 @@ describe('RoomManager limits', () => {
     expect(mgr.all()).toHaveLength(2);
     expect(mgr.get(first.code)).toBe(first);
   });
+
+  it('accepts a different cap for hosted servers', () => {
+    const mgr = new RoomManager(new SnapshotStore(null), cryptoDeps, 1);
+    expect(mgr.create()).not.toBeNull();
+    expect(mgr.create()).toBeNull();
+  });
 });

@@ -27,3 +27,6 @@ The secret phone must be on the same wifi or hotspot as the laptop.
 
 ## GitHub Pages
 Every push to `main` publishes the one-phone version (`.github/workflows/pages.yml`).
+
+## Render
+`render.yaml` runs the full game (laptop + phone) on Render. The server uses `RENDER_EXTERNAL_URL` for the pairing QR. On the free plan, games in progress are lost when the service restarts, sleeps or redeploys.

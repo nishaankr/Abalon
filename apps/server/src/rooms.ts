@@ -22,6 +22,7 @@ export class RoomManager {
   constructor(
     private readonly store: SnapshotStore,
     private readonly deps: RoomDeps = cryptoDeps,
+    private readonly maxRooms: number = MAX_ROOMS,
   ) {
     // Rooms saved by the retired separate-phones mode have no pairing token: ignore them.
     for (const snap of store.loadAll())
@@ -39,7 +40,7 @@ export class RoomManager {
   /** Returns null when the room limit is reached even after pruning idle rooms. */
   create(): Room | null {
     this.pruneIdle();
-    if (this.rooms.size >= MAX_ROOMS) return null;
+    if (this.rooms.size >= this.maxRooms) return null;
     let code: string;
     do {
       code = Array.from(
